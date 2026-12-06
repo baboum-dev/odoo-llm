@@ -27,10 +27,7 @@ class LLMModel(models.Model):
     active = fields.Boolean(default=True)
     sequence = fields.Integer(string="Sequence", default=10)
 
-    _sql_constraints = [
-        (
-            "unique_technical_name",
-            "UNIQUE(technical_name)",
-            "Technical name must be unique!",
-        ),
-    ]
+    _unique_technical_name = models.Constraint(
+        "UNIQUE(technical_name)",
+        "Technical name must be unique!",
+    )
