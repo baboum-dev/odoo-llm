@@ -34,7 +34,8 @@ class LLMProvider(models.Model):
         "llm.model",
         string="Model",
         required=True,
-        domain="[('provider_type', '=', provider_type)]",
+        domain="[('provider_type', '=', provider_type), '|', "
+        "('output_modalities', '=', False), ('output_modalities', 'ilike', 'text')]",
     )
 
     @api.onchange("provider_type")
