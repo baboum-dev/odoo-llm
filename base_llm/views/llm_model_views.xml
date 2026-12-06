@@ -10,6 +10,7 @@
                 <field name="technical_name"/>
                 <field name="provider_type"/>
                 <field name="context_length"/>
+                <field name="output_modalities" optional="show"/>
                 <field name="active" column_invisible="True"/>
             </list>
         </field>
@@ -33,6 +34,7 @@
                             <field name="technical_name"/>
                             <field name="provider_type"/>
                             <field name="context_length"/>
+                            <field name="output_modalities"/>
                         </group>
                         <group>
                             <field name="sequence"/>
@@ -52,6 +54,8 @@
                 <field name="name"/>
                 <field name="technical_name"/>
                 <field name="provider_type"/>
+                <separator/>
+                <filter string="Image Output" name="image_output" domain="[('output_modalities', 'ilike', 'image')]"/>
                 <separator/>
                 <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
                 <group expand="0" string="Group By">

@@ -33,8 +33,12 @@ class OpenRouterProvider(models.Model):
         return f"{self._get_openrouter_api_base()}/responses"
 
     def _get_openrouter_models_endpoint(self):
-        """Return the OpenRouter models endpoint."""
-        return f"{self._get_openrouter_api_base()}/models"
+        """Return the OpenRouter models endpoint.
+
+        Without ``output_modalities`` OpenRouter only lists the models that
+        output text, which leaves out the image generation models.
+        """
+        return f"{self._get_openrouter_api_base()}/models?output_modalities=text,image"
 
     def action_sync_openrouter_models(self):
         self.ensure_one()
@@ -104,11 +108,14 @@ class OpenRouterProvider(models.Model):
             if not context_length:
                 context_length = (model_data.get("top_provider") or {}).get("context_length")
 
+            output_modalities = (model_data.get("architecture") or {}).get("output_modalities") or []
+
             vals = {
                 "name": model_data.get("name") or technical_name,
                 "technical_name": technical_name,
                 "provider_type": "openrouter",
                 "context_length": context_length or 0,
+                "output_modalities": ",".join(output_modalities) or False,
                 "description": model_data.get("description") or False,
                 "sequence": sequence,
                 "active": True,

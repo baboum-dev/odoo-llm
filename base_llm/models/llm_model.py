@@ -18,6 +18,11 @@ class LLMModel(models.Model):
         required=True,
     )
     context_length = fields.Integer(string="Context Length", help="Maximum context length in tokens")
+    output_modalities = fields.Char(
+        string="Output Modalities",
+        help="Comma-separated kinds of output the model produces, such as "
+        "'text' or 'text,image'. Empty means text.",
+    )
     description = fields.Text(string="Description")
     active = fields.Boolean(default=True)
     sequence = fields.Integer(string="Sequence", default=10)
