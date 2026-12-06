@@ -19,7 +19,7 @@ class LLMProvider(models.Model):
         string="Provider Type",
         required=True,
     )
-    api_key = fields.Char(string="API Key")
+    api_key = fields.Char(string="API Key", groups="base.group_system")
     api_endpoint = fields.Char(string="API Endpoint")
     active = fields.Boolean(default=True)
     company_id = fields.Many2one(
@@ -67,6 +67,9 @@ class LLMProvider(models.Model):
     def process_prompt(self, prompt, **kwargs):
         """Process prompt using selected LLM provider."""
         self.ensure_one()
+        # The API key is restricted to administrators: other users may use a
+        # provider without being able to read its key.
+        self = self.sudo()
 
         if not self.api_key:
             raise UserError(_("API Key is required for LLM processing"))
